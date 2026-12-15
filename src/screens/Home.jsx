@@ -20,25 +20,11 @@ export default function Home({ go }) {
   const step = twin[twin.length - 1];
   const flags = checkins.length > 1 ? Trends.compare(twinInputs[0], twinInputs[twinInputs.length - 1]) : [];
   const level = flags.length ? Trends.overall(flags) : null;
-  const lastScan = scans[scans.length - 1];
   const doneToday = last?.date === today() && !last.demo;
   const groups = Scans.groupOpinions(scans);
   const opinionGroups = groups.filter((g) => g.length > 1).length;
 
   const sinceLast = twinInputs.length > 1 ? Trends.compare(twinInputs[twinInputs.length - 2], twinInputs[twinInputs.length - 1]) : [];
-  const stats = [
-    { n: checkins.length, k: checkins.length === 1 ? 'check-in so far' : 'check-ins so far' },
-    { n: last ? `C${last.cycle + (doneToday ? 1 : 1)}` : 'C1', k: doneToday ? 'next check-in' : 'check-in due before this infusion' },
-    { n: scans.length, k: scans.length === 1 ? 'scan report added' : 'scan reports added' },
-    { n: opinionGroups, k: opinionGroups === 1 ? 'scan with a second opinion' : 'scans with a second opinion' },
-  ];
-  const LINKS = [
-    { to: 'checkin', t: 'Check in', d: 'Three questions, a walk, standing still, and a tap test.' },
-    { to: 'twin', t: 'My twin', d: checkins.length ? `Every check-in through cycle ${last.cycle}.` : 'Starts after your first check-in.' },
-    { to: 'scans', t: 'Scans', d: scans.length ? 'Every measured spot, scan after scan.' : 'Add a radiology report.' },
-    { to: 'report', t: 'Report', d: 'One page for your oncologist.' },
-  ];
-
   return (
     <div className="wrap wide home-ed">
       <section className="ed-hero" aria-labelledby="greet-h">
@@ -54,10 +40,6 @@ export default function Home({ go }) {
           </button>
         </div>
       </section>
-
-      <ul className="ed-stats" aria-label="At a glance">
-        {stats.map((x, i) => <li key={i}><span className="mono">[0{i + 1}]</span><b>{x.n}</b><small>{x.k}</small></li>)}
-      </ul>
 
       {checkins.length > 0 && (
         <section className="ed-twin" aria-labelledby="twin-sum">
@@ -84,26 +66,15 @@ export default function Home({ go }) {
               : hasExcludedPhysicalMeasurements(checkins)
                 ? <p className="fine">Sample or unverified physical measurements are excluded from this personal estimate.</p>
                 : null}
-            <p className="mono ed-kicker" style={{ marginTop: 22 }}>Latest scan</p>
-            {lastScan ? <>
-              <p className="ed-scan"><b>{lastScan.kind}, {fmtDate(lastScan.date)}</b><span>{lastScan.extracted.plain || lastScan.extracted.impression}</span></p>
-              {opinionGroups > 0 && <p className="fine">Second opinion on file.</p>}
-            </> : <p className="muted">Add a radiology report to see measurements next to your check-ins.</p>}
             <button type="button" className="linkish" onClick={() => go('twin')}>Open my twin</button>
           </aside>
         </section>
       )}
 
-      <nav className="ed-links" aria-label="Go to">
-        {LINKS.map((l, i) => (
-          <button key={l.to} type="button" onClick={() => go(l.to)}>
-            <span className="mono">0{i + 1}</span>
-            <b>{l.t} <Icon name="arrowRight" size={18} /></b>
-            <small>{l.d}</small>
-          </button>
-        ))}
-      </nav>
-
+      <section className="home-more" aria-label="Also in Steadi">
+        <button type="button" onClick={() => go('report')}><Icon name="report" size={20} /><span><b>Share with your care team</b><small>One page with what changed and your questions.</small></span><Icon name="arrowRight" size={18} /></button>
+        <button type="button" onClick={() => go('scans')}><Icon name="scan" size={20} /><span><b>Scan reports</b><small>{scans.length ? `${scans.length} added${opinionGroups ? ', with a second opinion' : ''}.` : 'Optional. Add a radiology report to see it next to your check-ins.'}</small></span><Icon name="arrowRight" size={18} /></button>
+      </section>
     </div>
   );
 }

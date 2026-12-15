@@ -17,8 +17,7 @@ const NAV = [
   { id: 'home', label: 'Home', icon: 'home' },
   { id: 'checkin', label: 'Check in', icon: 'plus', cta: true },
   { id: 'twin', label: 'My twin', icon: 'timeline' },
-  { id: 'scans', label: 'Scans', icon: 'scan' },
-  { id: 'report', label: 'Report', icon: 'report' },
+  { id: 'report', label: 'Share', icon: 'report' },
 ];
 const readHash = () => (location.hash || '').replace(/^#\/?/, '') || '';
 
@@ -68,7 +67,7 @@ export default function App() {
       </main>
 
       {v !== 'welcome' && <div className="app-meadow" aria-hidden="true" />}
-      {!signedIn && <footer className="site-foot"><div className="wrap wide"><p className="fine">Prototype built for Gator Hack V. Not a medical device. Explanations by Gemma 4. Measurements are approximate and only meaningful compared with your own earlier check-ins.</p></div></footer>}
+      {!signedIn && <footer className="site-foot"><div className="wrap wide"><p className="fine">Early prototype. Not a medical device and not clinically validated. Explanations by Gemma 4. Measurements are approximate and only meaningful compared with your own earlier check-ins.</p></div></footer>}
 
       {signedIn && (
         <nav className="tabbar" aria-label="Sections">
